@@ -1,0 +1,15 @@
+3
+Montaña Rusa,50,15
+Casa del Terror,30,10
+Rueda de la Fortuna,40,12
+5
+Juan,Montaña Rusa,25
+Ana,Casa del Terror,15
+Pedro,Montaña Rusa,30
+María,Rueda de la Fortuna,20
+Luis,Casa del Terror,10
+LISTAR
+CONSULTAR Montaña Rusa
+CONSULTAR Casa del Terror
+SIMULAR
+*

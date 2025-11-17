@@ -1,0 +1,21 @@
+# IDE
+.idea/
+*.iml
+out/
+
+# Compilados
+*.class
+*.jar
+*.war
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Otros
+*.swp
+*.swo
+*~
