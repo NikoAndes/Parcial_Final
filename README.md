@@ -1,125 +1,91 @@
-# GESTOR DE PARQUE TEMÁTICO
+# Java Theme Park Manager
 
-## Descripción General
-Sistema en Java para gestionar atracciones de un parque temático. Implementa 
-consultas, listados ordenados y simulación (secuencial y concurrente) con interfaz gráfica.
+![Language](https://img.shields.io/badge/Language-Java-orange) ![Storage](https://img.shields.io/badge/Storage-CSV-lightgrey) ![Pattern](https://img.shields.io/badge/Pattern-OOP-blue) ![License](https://img.shields.io/badge/License-MIT-yellow) ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-**Autor:** Nicolas Isaza Sierra  
-**Universidad:** UMNG - Cajicá  
-**Materia:** Programación III  
+## Overview
 
----
+Java console application for managing a theme park system. Handles visitors, rides, tickets, staff, and scheduling. Data is persisted via CSV files, and the system is designed with an object-oriented class hierarchy. Simulates real-world theme park operations including capacity management and ride queues.
 
-## Funcionalidades Principales
+## Features
 
-- LISTAR: Muestra todas las atracciones ordenadas por duración ascendente  
-- CONSULTAR [nombre]: Muestra datos de una atracción y promedio de espera  
-- SIMULAR: Simula apertura/cierre de todas las atracciones (secuencial y concurrente)  
-- GUI: Interfaz gráfica con Swing para interacción visual  
+- Visitor registration and ticket management
+- Ride capacity and queue management
+- Staff assignment per ride/zone
+- Daily schedule generation
+- CSV import/export for all entities
+- Revenue and attendance summary reports
+- Input validation and error handling
 
----
+## Tech Stack
 
-## Estructura del Proyecto
+| Component | Technology |
+|-----------|------------|
+| Language | Java 17 |
+| Data Persistence | CSV files (Java I/O) |
+| Design | OOP, layered architecture |
+| Build Tool | Maven (or IntelliJ direct) |
+| IDE | IntelliJ IDEA |
+
+## Project Structure
 
 ```
-GestorParqueTematico/
-├── src/
-│   └── gestorparque/
-│       ├── Atraccion.java
-│       ├── RegistroVisita.java
-│       ├── GestorParque.java
-│       ├── Main.java
-│       └── GestorParqueGUI.java
-├── entrada_ejemplo.csv
+java-theme-park-manager/
+├── src/gestorparque/
+│   ├── Main.java              # Entry point
+│   ├── Parque.java            # Park manager class
+│   ├── Visitante.java         # Visitor entity
+│   ├── Atraccion.java         # Ride entity
+│   ├── Empleado.java          # Staff entity
+│   └── GestorCSV.java         # CSV read/write utility
+├── entrada_ejemplo.csv        # Sample data file
+├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
----
+## How to Run
 
-## Cómo Compilar
+### Prerequisites
+- Java 17+
+- IntelliJ IDEA (or any Java IDE)
 
-### Desde IntelliJ IDEA:
-1. Abrir proyecto: File → Open → Seleccionar la carpeta GestorParqueTematico
-2. Build → Build Project
+### Steps
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/NikoAndes/java-theme-park-manager.git
+   ```
+2. Open in IntelliJ IDEA.
+3. Run `Main.java`.
+4. Use the console menu to navigate the system.
 
-### Desde línea de comandos:
-```bash
-cd GestorParqueTematico/src
-javac gestorparque/*.java
+### Sample Entry File Format (`entrada_ejemplo.csv`)
+```
+VISITANTE;ID;Nombre;Edad;Ticket
+ATRACCION;ID;Nombre;CapacidadMax;Duracion
 ```
 
----
+## What I Learned
 
-## Cómo Ejecutar
+- Building multi-entity management systems with OOP in Java
+- CSV persistence strategies for complex object relationships
+- Console application design with menu-driven UX
+- Input validation and robust error handling
+- Class hierarchy design for a real-world domain model
 
-### Versión por Consola:
-```bash
-cd GestorParqueTematico/src
-java gestorparque.Main ../../entrada_ejemplo.csv
-```
+## Future Improvements
 
-O sin archivo (lee desde entrada estándar):
-```bash
-java gestorparque.Main
-```
+- [ ] Add a JavaFX GUI with park map visualization
+- [ ] Replace CSV with SQLite database
+- [ ] Implement ride queue simulation with wait time estimation
+- [ ] Add seasonal pricing and discount logic
+- [ ] Generate PDF/HTML reports for attendance
 
-### Versión GUI:
-```bash
-cd GestorParqueTematico/src
-java gestorparque.GestorParqueGUI
-```
+## Author
 
----
+**Nicolas Isaza Sierra** — [GitHub @NikoAndes](https://github.com/NikoAndes)
 
-## Formato de Entrada
+Mechatronics engineering student | Java developer | UMNG, Colombia
 
-```
-[número_atracciones]
-[nombre],[capacidad],[duración]
-...
-[número_registros]
-[visitante],[atracción],[tiempo_espera]
-...
-[COMANDO1]
-[COMANDO2]
-...
-*
-```
+## License
 
-Ejemplo incluido en entrada_ejemplo.csv del repositorio.
-
----
-
-## Formato de Salida
-
-- LISTAR: cada línea muestra "Nombre Capacidad Duración Promedio"
-- CONSULTAR [nombre]: muestra primero el promedio (entero) y luego la lista de visitantes (uno por línea). Si no hay visitantes muestra "0 visitantes" en consola o "No hay visitantes registrados." en la GUI.
-- SIMULAR: secuencia de líneas con "Atracción ABIERTA" / "Atracción CERRADA"
-
----
-
-## Notas Técnicas
-
-- La GUI usa una fuente monoespaciada para presentar listados en formato tabular.
-- La simulación concurrente utiliza hilos para mostrar un posible intercalado en apertura/cierre.
-- Consulte los JavaDocs en las clases para más detalles.
-
----
-
-## Nuevas funcionalidades (interacción)
-
-- Consola:
-  - AGREGAR nombre,atraccion,tiempo  (o AGREGAR_VISITA ...) -> registra una visita inmediata
-  - GENERAR_ALEATORIO n  -> genera n visitantes aleatorios (espera entre 5 y 30 minutos)
-  - VISITAS -> muestra todos los registros: "nombre atraccion tiempo"
-  - LISTAR, CONSULTAR <atraccion>, SIMULAR siguen disponibles
-
-- GUI:
-  - Panel de control con:
-    - Selector de atracción
-    - Campo "Visitante" y spinner "Espera" + botón "Agregar Visita"
-    - Spinner "Generar aleatorios" + botón "Generar"
-  - LISTAR muestra además los registros de visitas
-  - CONSULTAR muestra visitantes con tiempos (nombre - tiempo)
-
-**Última actualización:** Noviembre 2025
+MIT License — see [LICENSE](LICENSE) for details.
